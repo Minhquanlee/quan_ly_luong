@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quản lý Lương — Trung Nguyên E-Coffee</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">💼 Trung Nguyên E-Coffee</div>
+      <div class="controls">
+        <input id="searchInput" placeholder="Tìm theo tên hoặc chức vụ..." />
+        <select id="sortSelect" title="Sắp xếp">
+          <option value="id">Chức năng</option>
+          <option value="name_asc">Tên A → Z</option>
+          <option value="name_desc">Tên Z → A</option>
+         
+        </select>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card add-card">
+        <form id="formAdd" novalidate>
+          <input id="inpName" placeholder="Họ và tên" required />
+          <input id="inpPosition" placeholder="Chức vụ" />
+          <input id="inpSalary" type="number" placeholder="Lương / giờ (VNĐ)" min="0" required />
+          <div class="btns">
+            <button class="btn primary" type="submit">➕ Thêm</button>
+            <button class="btn outline" id="btnClearAll" type="button">🧹 Xóa hết</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card list-card">
+        <div class="card-head">
+          <h2>Danh sách nhân viên</h2>
+          <div class="small">Số nhân viên: <span id="empCount">0</span></div>
+        </div>
+        <div class="table-wrap">
+          <table id="tblEmployees">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Họ tên</th>
+                <th>Chức vụ</th>
+                <th>Lương/giờ</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Calendar -->
+  <div id="modalCal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="calTitle">Lịch làm</h3>
+        <div class="m-controls">
+          <select id="calMonth"></select>
+          <select id="calYear"></select>
+        </div>
+        <button class="btn icon close" id="closeCal">✖</button>
+      </div>
+      <div class="modal-body">
+        <div id="calGrid" class="cal-grid"></div>
+      </div>
+      <div class="modal-foot">
+        <div class="summary">Tổng giờ: <strong id="calTotalH">0</strong> — Tổng lương: <strong id="calTotalP">0</strong> VNĐ</div>
+        <div class="actions">
+          <button class="btn" id="btnExport">📥 Xuất CSV</button>
+          <button class="btn primary" id="btnSaveCal">💾 Lưu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal View -->
+  <div id="modalView" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="viewTitle">Chi tiết nhân viên</h3>
+        <button class="btn icon close" id="closeView">✖</button>
+      </div>
+      <div class="modal-body">
+        <div id="viewInfo" class="view-info"></div>
+        <div id="viewTableWrap"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="btnPrint">🖨 In / Lưu PDF</button>
+        <button class="btn" id="btnCloseView">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
